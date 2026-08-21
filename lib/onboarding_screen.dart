@@ -31,7 +31,6 @@ class OnboardingScreen extends StatelessWidget {
         titleWidget: Text("Get Started", style: AppStyles.bold20Primary),
         bodyWidget: Text("Create your first event now!", textAlign: TextAlign.center, style: AppStyles.semi20Black),
         image: Center(child: Image.asset('assets/images/onboarding_3.png', width: 250)),
-
       ),
       // OnBoarding 4
       PageViewModel(

@@ -1,10 +1,17 @@
+import 'package:event_planning/l10n/app_localizations.dart';
 import 'package:event_planning/onboarding_screen.dart';
+import 'package:event_planning/providers/app_language_provider.dart';
 import 'package:event_planning/utils/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'ui/home_screen/home_screen.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(
+      ChangeNotifierProvider(
+      create: (context) => AppLanguageProvider(),
+      child: MyApp())
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -12,16 +19,25 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var languageProvider = Provider.of<AppLanguageProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
-      initialRoute: OnboardingScreen.routeName,
+      initialRoute: HomeScreen.routeName,
       routes: {
         HomeScreen.routeName: (context) => HomeScreen(),
         OnboardingScreen.routeName: (context) => OnboardingScreen(),
 
       },
 
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.light,
+
+
+      locale: Locale(languageProvider.appLanguage),
     );
   }
 }

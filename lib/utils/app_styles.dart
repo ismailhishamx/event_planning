@@ -20,4 +20,28 @@ class AppStyles {
     fontWeight: FontWeight.bold,
     color: AppColors.primaryLight,
   );
+
+
+  static TextStyle bold12Primary = GoogleFonts.inter(
+    fontSize: 12,
+    fontWeight: FontWeight.bold,
+    color: AppColors.primaryLight,
+  );
+
+  static TextStyle bold24Primary = GoogleFonts.inter(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+    color: AppColors.primaryLight,
+  );
+
+  static TextStyle bold16Primary = GoogleFonts.inter(
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+    color: AppColors.primaryLight,
+  );
+
+
+
+
+
 }

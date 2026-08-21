@@ -11,12 +11,26 @@ class Assets {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  final AssetGenImage bookClub = const AssetGenImage('assets/images/Book Club.png');
   final AssetGenImage heart = const AssetGenImage('assets/images/Heart.png');
   final AssetGenImage home = const AssetGenImage('assets/images/Home.png');
   final AssetGenImage logo = const AssetGenImage('assets/images/Logo.png');
   final AssetGenImage map = const AssetGenImage('assets/images/Map.png');
   final AssetGenImage plus = const AssetGenImage('assets/images/Plus.png');
   final AssetGenImage user = const AssetGenImage('assets/images/User.png');
+  final AssetGenImage birdthday = const AssetGenImage('assets/images/birdthday.png');
+  final AssetGenImage eating = const AssetGenImage('assets/images/eating.png');
+  final AssetGenImage exhibition = const AssetGenImage('assets/images/exhibition.png');
+  final AssetGenImage forgetPassword = const AssetGenImage('assets/images/forget_password.png');
+  final AssetGenImage gaming = const AssetGenImage('assets/images/gaming.png');
+  final AssetGenImage holiday = const AssetGenImage('assets/images/holiday.png');
+  final AssetGenImage meeting = const AssetGenImage('assets/images/meeting.png');
+  final AssetGenImage onboarding1 = const AssetGenImage('assets/images/onboarding_1.png');
+  final AssetGenImage onboarding2 = const AssetGenImage('assets/images/onboarding_2.png');
+  final AssetGenImage onboarding3 = const AssetGenImage('assets/images/onboarding_3.png');
+  final AssetGenImage onboarding4 = const AssetGenImage('assets/images/onboarding_4.png');
+  final AssetGenImage sport = const AssetGenImage('assets/images/sport.png');
+  final AssetGenImage workshop = const AssetGenImage('assets/images/workshop.png');
 }
 
 class AssetGenImage {

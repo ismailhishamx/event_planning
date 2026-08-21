@@ -14,7 +14,9 @@ dependencies:
 
   flutter:
     sdk: flutter
-
+  flutter_localizations:
+    sdk: flutter
+  intl: any
 
   cupertino_icons: ^1.0.8
   flutter_launcher_icons: ^0.14.4
@@ -24,6 +26,11 @@ dependencies:
   flutter_lints: ^6.0.0
   build_runner: ^2.4.0
   flutter_gen_runner: ^5.4.0
+  provider: ^6.1.5+1
+#  intl: ^0.20.3
+
+
+
 
 dev_dependencies:
   flutter_test:
@@ -34,7 +41,7 @@ dev_dependencies:
 
 
 flutter:
-
+  generate: true
   uses-material-design: true
   assets:
     - assets/images/
