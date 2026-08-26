@@ -21,5 +21,5 @@ class AppLocalizationsAr extends AppLocalizations {
   String get theme => 'نمطي';
 
   @override
-  String get dark => 'نهاري';
+  String get light => 'Dark';
 }

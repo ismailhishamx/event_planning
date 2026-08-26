@@ -16,6 +16,7 @@ class LanguageBottomSheet extends StatefulWidget {
 class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
   @override
   Widget build(BuildContext context) {
+
     var height = MediaQuery.of(context).size.height;
 
     var languageProvider = Provider.of<AppLanguageProvider>(context);
@@ -31,9 +32,12 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
             },
             child:languageProvider.appLanguage == 'en' ?
                 getSelectedItemWidget(AppLocalizations.of(context)!.english):
-                getUnSelectedItemWidget(AppLocalizations.of(context)!.english),
+                            getUnSelectedItemWidget(AppLocalizations.of(context)!.english),
           ),
           SizedBox(height: height * 0.01),
+
+          /// Dark or light  mode
+
           InkWell(
             onTap: (){
               languageProvider.changeLanguage('ar');

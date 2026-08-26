@@ -7,11 +7,7 @@ import 'package:provider/provider.dart';
 import 'ui/home_screen/home_screen.dart';
 
 void main() {
-  runApp(
-      ChangeNotifierProvider(
-      create: (context) => AppLanguageProvider(),
-      child: MyApp())
-  );
+  runApp(ChangeNotifierProvider(create: (context) => AppLanguageProvider(), child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -25,18 +21,17 @@ class MyApp extends StatelessWidget {
 
       initialRoute: HomeScreen.routeName,
       routes: {
+        /// start of router
         HomeScreen.routeName: (context) => HomeScreen(),
         OnboardingScreen.routeName: (context) => OnboardingScreen(),
-
       },
+
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.dark,
 
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
-
-
       locale: Locale(languageProvider.appLanguage),
     );
   }

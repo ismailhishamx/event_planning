@@ -29,6 +29,7 @@ class $AssetsImagesGen {
   final AssetGenImage onboarding2 = const AssetGenImage('assets/images/onboarding_2.png');
   final AssetGenImage onboarding3 = const AssetGenImage('assets/images/onboarding_3.png');
   final AssetGenImage onboarding4 = const AssetGenImage('assets/images/onboarding_4.png');
+  final AssetGenImage splashLogo12 = const AssetGenImage('assets/images/splash_logo12.png');
   final AssetGenImage sport = const AssetGenImage('assets/images/sport.png');
   final AssetGenImage workshop = const AssetGenImage('assets/images/workshop.png');
 }

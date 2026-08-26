@@ -122,11 +122,11 @@ abstract class AppLocalizations {
   /// **'Theme'**
   String get theme;
 
-  /// No description provided for @dark.
+  /// No description provided for @light.
   ///
   /// In en, this message translates to:
-  /// **'Light'**
-  String get dark;
+  /// **'Dark'**
+  String get light;
 }
 
 class _AppLocalizationsDelegate

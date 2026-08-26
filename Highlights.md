@@ -4,8 +4,12 @@
    ```
 
    ```bash
-   adb connect 192.168.1.103:5555
+   adb connect 192.168.1.102:5555
    ```
+   
+
+
+
    ```bash
    adb tcpip 5555 && adb connect 192.168.1.103:5555
    ```
