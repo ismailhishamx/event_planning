@@ -1,98 +1,92 @@
-import 'package:event_planning/ui/home_screen/language_bottom_sheet.dart';
-import 'package:event_planning/ui/home_screen/theme_bottom_sheet.dart';
 import 'package:event_planning/utils/app_colors.dart';
-import 'package:event_planning/utils/app_styles.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
+import 'package:material_ui/material_ui.dart';
+import '../../utils/assets_manager/assets.gen.dart';
 import '../../l10n/app_localizations.dart';
-import '../../providers/app_language_provider.dart' show AppLanguageProvider;
+import '../tabs/favourite/map_tab.dart';
+import '../tabs/home/home_tab.dart';
+import '../tabs/map/map_tab.dart';
+import '../tabs/profile/Profile_tab.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
-  static const String routeName = "HomeScreen";
+  static const String routeName = 'home_screen';
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  int selectIndex = 0;
+  List<Widget> tabs = [HomeTab(), MapTab(), FavouriteTab(), ProfileTab()];
+
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
-    var languageProvider = Provider.of<AppLanguageProvider>(context);
-
     return Scaffold(
-      appBar: AppBar(backgroundColor: AppColors.primaryLight),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            Text(AppLocalizations.of(context)!.language, style: AppStyles.bold20Primary),
-            SizedBox(height: height * 0.02),
-            // localization English or arabic
-            InkWell(
-              onTap: () {
-                showLanguageBottomSheet();
-              },
-              child: Container(
-                padding: EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.primaryLight, width: 2),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      languageProvider.appLanguage == 'en' ? AppLocalizations.of(context)!.english : AppLocalizations.of(context)!.arabic,
-                      style: AppStyles.bold20Primary,
-                    ),
-                    Icon(Icons.arrow_drop_down, color: AppColors.primaryLight, size: 35),
-                  ],
-                ),
+      bottomNavigationBar: BottomAppBar(
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 8,
+        color: Theme.of(context).primaryColor,
+        padding: EdgeInsets.zero,
+        child: Theme(
+          data: Theme.of(context).copyWith(canvasColor: Colors.transparent),
+          child: BottomNavigationBar(
+            selectedItemColor: AppColors.whiteColor,
+            unselectedItemColor: AppColors.whiteColor,
+            type: BottomNavigationBarType.fixed,
+            currentIndex: selectIndex,
+            onTap: (index) {
+              selectIndex = index;
+              setState(() {});
+            },
+            items: [
+              buildBottomNavigationItem(
+                index: 0,
+                iconSelectedName: Assets.images.iconSelectedHome.path,
+                iconName: Assets.images.home.path,
+                label: AppLocalizations.of(context)!.home,
               ),
-            ),
-            // SizedBox(height: height * 0.02),
-
-            // Light and dark theme
-
-            Text(AppLocalizations.of(context)!.theme, style: AppStyles.bold20Primary),
-            SizedBox(height: height * 0.02),
-            InkWell(
-              onTap: () {
-                showLanguageBottomSheet();
-              },
-              child: Container(
-                padding: EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.primaryLight, width: 2),
-                ),
-
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      AppLocalizations.of(context)!.light,
-                      style: AppStyles.bold20Primary,
-                    ),
-                    Icon(Icons.arrow_drop_down, color: AppColors.primaryLight, size: 35),
-                  ],
-                ),
+              buildBottomNavigationItem(
+                index: 1,
+                iconSelectedName: Assets.images.iconSelectedMap.path,
+                iconName: Assets.images.map.path,
+                label: AppLocalizations.of(context)!.map,
               ),
-            ),
-          ],
+              buildBottomNavigationItem(
+                index: 2,
+                iconSelectedName: Assets.images.iconSelectedFavorite.path,
+                iconName: Assets.images.heart.path,
+                label: AppLocalizations.of(context)!.favourite,
+              ),
+              buildBottomNavigationItem(
+                index: 3,
+                iconSelectedName: Assets.images.iconUserSelected.path,
+                iconName: Assets.images.user.path,
+                label: AppLocalizations.of(context)!.profile,
+              ),
+            ],
+          ),
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: AppColors.primaryLight,
+        onPressed: () {
+          //Navigate to event screen
+          // add event
+        },
+        child: Icon(Icons.add, color: AppColors.whiteColor, size: 25),
+
+        shape: StadiumBorder(side: BorderSide(color: AppColors.whiteColor, width: 4)),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      body: tabs[selectIndex],
     );
   }
 
-  void showLanguageBottomSheet() {
-    showModalBottomSheet(context: context, builder: (context) => LanguageBottomSheet());
-  }
-  void showthemeBottemSheet(){
-    showModalBottomSheet(context: context, builder: (context) => ThemeBottomSheet());
+  BottomNavigationBarItem buildBottomNavigationItem({
+    required int index,
+    required String iconSelectedName,
+    required String iconName,
+    required String label,
+  }) {
+    return BottomNavigationBarItem(icon: ImageIcon(AssetImage(selectIndex == index ? iconSelectedName : iconName)), label: label);
   }
 }

@@ -1,7 +1,7 @@
 import 'package:event_planning/utils/app_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:introduction_screen/introduction_screen.dart';
-import '../../utils/app_colors.dart';
+import 'utils/app_colors.dart';
 import 'ui/home_screen/home_screen.dart';
 
 class OnboardingScreen extends StatelessWidget {

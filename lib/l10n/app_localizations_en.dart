@@ -9,17 +9,38 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get language => 'Language';
+  String get light => 'Light';
 
   @override
-  String get arabic => 'Arabic';
+  String get dark => 'Dark';
 
   @override
   String get english => 'English';
 
   @override
+  String get arabic => 'Arabic';
+
+  @override
+  String get language => 'Language';
+
+  @override
   String get theme => 'Theme';
 
   @override
-  String get light => 'Dark';
+  String get home => 'Home';
+
+  @override
+  String get map => 'Map';
+
+  @override
+  String get favourite => 'Favourite';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get welcome_back => 'Welcome Back';
 }

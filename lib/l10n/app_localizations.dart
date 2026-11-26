@@ -98,17 +98,17 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
-  /// No description provided for @language.
+  /// No description provided for @light.
   ///
   /// In en, this message translates to:
-  /// **'Language'**
-  String get language;
+  /// **'Light'**
+  String get light;
 
-  /// No description provided for @arabic.
+  /// No description provided for @dark.
   ///
   /// In en, this message translates to:
-  /// **'Arabic'**
-  String get arabic;
+  /// **'Dark'**
+  String get dark;
 
   /// No description provided for @english.
   ///
@@ -116,17 +116,59 @@ abstract class AppLocalizations {
   /// **'English'**
   String get english;
 
+  /// No description provided for @arabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get arabic;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
   /// No description provided for @theme.
   ///
   /// In en, this message translates to:
   /// **'Theme'**
   String get theme;
 
-  /// No description provided for @light.
+  /// No description provided for @home.
   ///
   /// In en, this message translates to:
-  /// **'Dark'**
-  String get light;
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @map.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get map;
+
+  /// No description provided for @favourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get favourite;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @welcome_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get welcome_back;
 }
 
 class _AppLocalizationsDelegate

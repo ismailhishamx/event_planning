@@ -1,20 +1,9 @@
 flutter_native_splash:
-# Flutter Native Splash Screen Configuration
+  color: "#F2FEFF"
+  image: assets/images/Logo.png
+  fullscreen: true
 
-# ============================================================
-# General Configuration
-# ============================================================
-
-color: "#ffffff"
-image: assets/images/Logo.png
-fullscreen: true
-
-
-# ============================================================
-# Android 12+
-# ============================================================
-
-android_12:
-  color: "#ffffff"
-  image: assets/images/splash_logo12.png
-  icon_background_color: "#ffffff"
+  android_12:
+    color: "#F2FEFF"
+    image: assets/images/Logo12.png
+    icon_background_color: "#F2FEFF"
