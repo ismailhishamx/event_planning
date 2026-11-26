@@ -20,7 +20,7 @@ class _HomeTabState extends State<HomeTab> {
     var languageProvider = Provider.of<AppLanguageProvider>(context);
 
     var h = MediaQuery.of(context).size.height;
-    var w = MediaQuery.of(context).size.height;
+    // var w = MediaQuery.of(context).size.height;
 
     return Scaffold(
       appBar: AppBar(
