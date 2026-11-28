@@ -13,10 +13,13 @@ class HomeTab extends StatefulWidget {
   @override
   State<HomeTab> createState() => _HomeTabState();
 }
-
+final List<String> filters = ['All', 'Sport', 'Birthday'];
+int selectedFilter = 0;
 class _HomeTabState extends State<HomeTab> {
   @override
   Widget build(BuildContext context) {
+
+
     var languageProvider = Provider.of<AppLanguageProvider>(context);
 
     var h = MediaQuery.of(context).size.height;
@@ -76,6 +79,24 @@ class _HomeTabState extends State<HomeTab> {
 
         child: Column(
           children: [
+            SizedBox(
+              height: 56,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: filters.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  return ChoiceChip(
+                    label: Text(filters[index]),
+                    selected: selectedFilter == index,
+                    onSelected: (_) {
+                      setState(() => selectedFilter = index);
+                    },
+                  );
+                },
+              ),
+            ),
             EventWidget(title: "This is a Birthday Party", image: Assets.images.birthday.path, day: "21", month: "Nov"),
             EventWidget(title: "Meeting for Updating The Development Method ", image: Assets.images.meeting.path, day: "21", month: "Nov"),
             EventWidget(title: "Meeting for Updating The Development Method ", image: Assets.images.exhibition.path, day: "21", month: "Nov"),
